@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Misión Arácnida! - Cumpleaños de Yelson</title>
+
+  <!-- Vista previa profesional para WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://detalles-digitales.github.io/invitaciones/invitación_spiderman_1/" />
+  <meta property="og:title" content="🕷️ ¡Alerta Arácnida! Estás invitado al Cumpleaños de Yelson" />
+  <meta property="og:description" content="Desliza la invitación interactiva, activa el sonido y únete a esta gran aventura." />
+  <meta property="og:image" content="https://detalles-digitales.github.io/invitaciones/invitación_spiderman_1/img/portada-wsp.jpg" />
+  <!-- Fuentes estilo Cómic / Superhéroe -->
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Audio de fondo -->
+  <audio id="bg-music" loop>
+    <source src="audio/spiderman_tema.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Capa de partículas de cómic flotantes -->
+  <div id="comic-particles" class="particles-layer"></div>
+
+  <!-- PANTALLA 1: PORTADA INTERACTIVA DE TELARAÑA -->
+  <section id="cover" class="cover-screen">
+    <div class="web-overlay"></div>
+    <div class="cover-box">
+      <div class="comic-tag">¡EDICIÓN ESPECIAL!</div>
+      <img id="spider-emblem" src="img/arana-logo.png" alt="Spider-Man" class="spider-intro pulse-hero" />
+      <h2 class="cover-title">¡MI SENTIDO ARÁCNIDO DICE QUE HAY FIESTA!</h2>
+      <button id="open-btn" class="btn-comic-red">
+        🕸️ LANZAR TELARAÑA Y ABRIR
+      </button>
+      <span class="hint-text">Toca el botón para activar música y desliza →</span>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: APLICACIÓN TIPO DIAPOSITIVAS HORIZONTALES -->
+  <div id="app" class="mobile-frame hidden">
+
+    <!-- EFECTO DE TELARAÑA QUE JALA LA PÁGINA -->
+<canvas id="web-canvas" class="web-canvas"></canvas>
+
+    <!-- Spider-Man colgando en la parte superior balanceándose -->
+    <img src="img/spidey-colgando.png" alt="Spidey colgando" class="hanging-spidey" />
+
+    <!-- Barra superior estilo Stories + Audio -->
+    <div class="top-hud">
+      <div class="progress-bars">
+        <div class="bar active" data-slide="0"></div>
+        <div class="bar" data-slide="1"></div>
+        <div class="bar" data-slide="2"></div>
+        <div class="bar" data-slide="3"></div>
+      </div>
+      <div class="hud-controls">
+        <span class="slide-indicator" id="slide-counter">1 / 4</span>
+        <button id="music-toggle" class="music-btn" aria-label="Música">🔊</button>
+      </div>
+    </div>
+
+    <!-- CARRUSEL DE 4 DIAPOSITIVAS -->
+    <main id="slider" class="slides-container">
+
+      <!-- DIAPOSITIVA 1: PRESENTACIÓN DEL CUMPLAÑERO -->
+      <section class="slide">
+        <div class="comic-card">
+          <span class="comic-badge">¡MISIÓN CUMPLIDA!</span>
+          
+          <!-- Personaje interactivo (salta si lo tocas) -->
+          <div class="hero-stage" id="tap-spidey">
+            <img src="img/spidey-accion.gif" alt="Spider-Man Acción" class="hero-spidey floating" />
+            <span id="onomatopoeia" class="comic-pop">¡THWIP!</span>
+          </div>
+
+          <h1 class="kid-name">YELSON</h1>
+          <div class="age-burst">CUMPLE <strong>7 AÑOS</strong></div>
+
+          <p class="sweet-quote">
+            “Un gran cumpleaños conlleva una gran diversión. ¡Ven a celebrar conmigo este día súper especial!”
+          </p>
+          <p class="swipe-hint">Desliza a la izquierda ➔</p>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 2: CUENTA REGRESIVA Y MENSAJE -->
+      <section class="slide">
+        <div class="comic-card">
+          <span class="comic-badge blue-badge">⏳ CUENTA REGRESIVA</span>
+          <h2 class="card-heading">¡LA AVENTURA EMPIEZA EN:</h2>
+
+          <div id="countdown" class="countdown-grid">
+            <div class="time-box"><span id="days">00</span><small>Días</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Horas</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+            <div class="time-box"><span id="seconds">00</span><small>Seg</small></div>
+          </div>
+
+          <div class="mission-note">
+            <p>🦸‍♂️ <strong>¡Trae tu mejor sonrisa y mucha energía!</strong></p>
+            <p class="sub-note">Habrá juegos, sorpresas, torta y mucha diversión para todos los pequeños héroes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 3: FECHA, HORA Y UBICACIÓN -->
+      <section class="slide">
+        <div class="comic-card">
+          <span class="comic-badge">📍 COORDENADAS DEL EVENTO</span>
+          <h2 class="card-heading">¿CUÁNDO Y DÓNDE?</h2>
+
+          <div class="date-comic-box">
+            <span class="month-label">AGOSTO</span>
+            <div class="day-number">25</div>
+            <span class="time-label">MIERCOLES • 5:00 P.M.</span>
+          </div>
+
+          <div class="place-box">
+            <p class="venue-title">🏠 Salón de Fiestas "Aventura Kids"</p>
+            <p class="venue-dir">Av. Principal #450 - Supe</p>
+          </div>
+
+          <a id="btn-maps" href="#" target="_blank" class="btn-comic-blue full-btn">
+            🗺️ VER UBICACIÓN EN GOOGLE MAPS
+          </a>
+        </div>
+      </section>
+
+      <!-- DIAPOSITIVA 4: CONFIRMACIÓN POR WHATSAPP -->
+      <section class="slide">
+        <div class="comic-card">
+          <span class="comic-badge blue-badge">💬 CONFIRMA TU PASE</span>
+          <h2 class="card-heading">¡ÚNETE AL EQUIPO ARÁCNIDO!</h2>
+          <p class="sub-note">Escribe el nombre del invitado para confirmar por WhatsApp:</p>
+
+          <div class="rsvp-form">
+            <input type="text" id="guest-name" placeholder="Nombre del niño o familia..." class="input-comic" />
+            <select id="guest-status" class="input-comic">
+              <option value="¡Sí asistiremos a celebrar con Yelson! 🕷️🎉">✅ ¡Ahí estaremos!</option>
+              <option value="No podremos asistir esta vez, ¡feliz cumple Yelson! 🎂">❌ No podremos ir</option>
+            </select>
+
+            <button id="send-rsvp" class="btn-wsp full-btn">
+              📲 ENVIAR CONFIRMACIÓN
+            </button>
+          </div>
+
+          <p class="footer-hero">¡Te esperamos, pequeño superhéroe! 🕸️</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Flechas inferiores -->
+    <div class="nav-arrows">
+      <button id="prev-btn" class="arrow-btn">‹ Anterior</button>
+      <button id="next-btn" class="arrow-btn">Siguiente ›</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
